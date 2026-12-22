@@ -1,0 +1,19 @@
+.spb-manager{width:min(850px,92vw);max-height:82vh;padding:0;border:0;border-radius:14px;color:#182f40;box-shadow:0 24px 90px #08263850;font:15px/1.45 system-ui,sans-serif}
+.spb-manager::backdrop{background:#10243988}
+.spb-manager[open]{display:flex;flex-direction:column}
+.spb-manager header,.spb-manager #bar,.spb-record{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:14px 20px}
+.spb-manager header{background:#15334a;color:white;justify-content:space-between}
+.spb-manager h2{font:600 20px system-ui;margin:0}
+.spb-manager #bar{background:#edf5fa}
+.spb-manager #records{overflow:auto;min-height:100px;padding-bottom:14px}
+.spb-record{border-bottom:1px solid #dce5ea}
+.spb-record>div{flex:1 1 230px;font-weight:600;overflow-wrap:anywhere}
+.spb-record small{display:block;color:#526779;font:13px/1.5 system-ui}
+.spb-manager button,.spb-manager input,.spb-manager select{font:14px system-ui;border:1px solid #afc7d3;border-radius:6px;padding:8px;max-width:100%}
+.spb-manager button{cursor:pointer;color:white;background:#006858;border-color:#006858;font-weight:600}
+.spb-manager button.secondary,.spb-manager header button{background:white;color:#16445d;border-color:#b2cbd6}
+.spb-manager button:hover{background:#234e70;color:white}
+.spb-manager input[type=search]{flex:1 1 230px}
+.spb-manager input[type=checkbox]{width:18px;height:18px;accent-color:#006858}
+#workspaceActions a{color:inherit;font-weight:bold;padding:4px}
+#workspaceActions button{background:#006858;color:white}

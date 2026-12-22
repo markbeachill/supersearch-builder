@@ -1,0 +1,31 @@
+.lm{width:min(1060px,94vw);max-height:90vh;border:0;border-radius:15px;padding:0;background:#f6f9fb;color:#15384d;box-shadow:0 30px 80px #102a4260;font:15px/1.45 system-ui}
+.lm[open]{display:flex;flex-direction:column}
+.lm::backdrop{background:#0c2949a6}
+.lm-main{padding:18px 24px;overflow:auto}
+.lm-bar,.lm-panel,.lm-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.lm-bar.lm-title{background:#143349;padding:15px 24px;color:white;margin:0}
+.lm-title h2{margin:0 auto 0 0;color:white;font-size:22px}
+.lm button,.lm select,.lm input{border-radius:7px;border:1px solid #b3c9d6;padding:8px 11px;background:white;color:#18394b;font:600 14px system-ui}
+.lm input{flex:1 1 220px;font-weight:400}
+.lm input[type=url]{width:100%;margin:12px 0}
+.lm button{cursor:pointer}
+.lm button:disabled{opacity:.6}
+.lm button.lm-primary,.lm button:hover{background:#006858;color:white;border-color:#006858}
+.lm-panel,.lm-row{background:white;border:1px solid #d9e4ec;padding:13px;border-radius:10px;margin:7px 0;overflow-wrap:anywhere}
+.lm-panel label{display:block;width:100%;cursor:pointer}
+.lm input[type=checkbox]{width:17px;height:17px;accent-color:#006858;vertical-align:middle}
+.lm-row>div:first-child,.lm-panel span{flex:1 1 310px;min-width:0}
+.lm-row>div:nth-child(2){flex:0 1 180px}
+.lm small{display:block;color:#526979}
+.lm-url{font:14px/1.5 Consolas,monospace;color:#24516d;overflow-wrap:anywhere}
+.lm [data-group=Broken]{color:#a52529}
+.lm [data-group=Review],.lm [data-group=Redirects],.desktop-home .lm-badge.lm-warning{color:#8d4a00}
+.lm [data-group=Working]{color:#006858}
+#lm-progress{color:#025945}
+.lm progress{accent-color:#006858;flex:1}
+.desktop-home button.lm-badge{font-size:13px;padding:4px 0;color:#006858;border:0;background:none;text-decoration:underline}
+
+.lm a.lm-url{display:block;text-decoration:underline;text-underline-offset:3px;color:#075d91}
+.lm a.lm-url:hover,.lm a.lm-url:focus-visible{color:#044067;background:#e5f3fc}
+.lm button.lm-remove{color:#952b22;border-color:#dbb2af}
+.lm button.lm-remove:hover{background:#fff0ed}
