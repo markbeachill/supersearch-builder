@@ -1,0 +1,1007 @@
+{
+  "format": "supersearch-library-v1",
+  "revision": 1,
+  "items": [
+    {
+      "code": "research",
+      "data": {
+        "format": "supersearch-builder-v1",
+        "title": "Research Super Search",
+        "description": "One query across academic databases, repositories, news, media and reference sources. Modelled on the grouped layout of the original UEL Super Search.",
+        "filename": "supersearch-research.html",
+        "columns": 3,
+        "colours": "primary",
+        "showTitle": true,
+        "openMode": "links",
+        "sections": [
+          {
+            "name": "Academic",
+            "colour": "green",
+            "engines": [
+              {
+                "label": "Google Scholar",
+                "template": "https://scholar.google.com/scholar?q=%s",
+                "resourceId": "research-1-1"
+              },
+              {
+                "label": "Google Books",
+                "template": "https://www.google.com/search?tbm=bks&q=%s",
+                "resourceId": "research-1-2"
+              },
+              {
+                "label": "Semantic Scholar",
+                "template": "https://www.semanticscholar.org/search?q=%s&sort=relevance",
+                "resourceId": "research-1-3"
+              },
+              {
+                "label": "JSTOR",
+                "template": "https://www.jstor.org/action/doSearch?Query=%s",
+                "resourceId": "research-1-4"
+              },
+              {
+                "label": "PubMed",
+                "template": "https://pubmed.ncbi.nlm.nih.gov/?term=%s",
+                "resourceId": "research-1-5"
+              },
+              {
+                "label": "arXiv",
+                "template": "https://arxiv.org/abs/?searchtype=all&query=%s",
+                "resourceId": "research-1-6"
+              }
+            ],
+            "column": 1
+          },
+          {
+            "name": "Repositories & Theses",
+            "colour": "purple",
+            "engines": [
+              {
+                "label": "CORE",
+                "template": "https://core.ac.uk/search?q=%s",
+                "resourceId": "research-2-1"
+              },
+              {
+                "label": "BASE",
+                "template": "https://www.base-search.net/Search/Results?lookfor=%s",
+                "resourceId": "research-2-2"
+              },
+              {
+                "label": "OpenDOAR / OpenAIRE",
+                "template": "https://explore.openaire.eu/search/find?keyword=%s",
+                "resourceId": "research-2-3"
+              },
+              {
+                "label": "British Library Thesis (EThOS)",
+                "template": "https://www.google.com/search?q=site:bl.uk+ethos+%s",
+                "resourceId": "research-2-4"
+              },
+              {
+                "label": "WorldCat",
+                "template": "https://search.worldcat.org/search?q=%s",
+                "resourceId": "research-2-5"
+              }
+            ],
+            "column": 1
+          },
+          {
+            "name": "Reference",
+            "colour": "blue",
+            "engines": [
+              {
+                "label": "Wikipedia",
+                "template": "https://en.wikipedia.org/wiki/Special:Search?search=%s",
+                "resourceId": "research-3-1"
+              },
+              {
+                "label": "Google",
+                "template": "https://www.google.com/search?q=%s",
+                "resourceId": "research-3-2"
+              },
+              {
+                "label": "DuckDuckGo",
+                "template": "https://duckduckgo.com/?q=%s",
+                "resourceId": "research-3-3"
+              },
+              {
+                "label": "Project Gutenberg",
+                "template": "https://www.gutenberg.org/ebooks/search/?query=%s",
+                "resourceId": "research-3-4"
+              }
+            ],
+            "column": 2
+          },
+          {
+            "name": "News",
+            "colour": "orange",
+            "engines": [
+              {
+                "label": "Google News",
+                "template": "https://news.google.com/search?q=%s",
+                "resourceId": "research-4-1"
+              },
+              {
+                "label": "BBC",
+                "template": "https://www.bbc.co.uk/search?q=%s",
+                "resourceId": "research-4-2"
+              },
+              {
+                "label": "Guardian",
+                "template": "https://www.theguardian.com/uk/search?q=%s",
+                "resourceId": "research-4-3"
+              },
+              {
+                "label": "Reuters",
+                "template": "https://www.reuters.com/site-search/?query=%s",
+                "resourceId": "research-4-4"
+              }
+            ],
+            "column": 2
+          },
+          {
+            "name": "Media",
+            "colour": "red",
+            "engines": [
+              {
+                "label": "YouTube",
+                "template": "https://www.youtube.com/results?search_query=%s",
+                "resourceId": "research-5-1"
+              },
+              {
+                "label": "Wikimedia Commons",
+                "template": "https://commons.wikimedia.org/w/index.php?search=%s",
+                "resourceId": "research-5-2"
+              }
+            ],
+            "column": 3
+          },
+          {
+            "name": "Discussion",
+            "colour": "blue",
+            "engines": [
+              {
+                "label": "Reddit",
+                "template": "https://www.reddit.com/search/?q=%s",
+                "resourceId": "research-6-1"
+              },
+              {
+                "label": "Substack",
+                "template": "https://substack.com/search/%s",
+                "resourceId": "research-6-2"
+              }
+            ],
+            "column": 3
+          }
+        ]
+      }
+    },
+    {
+      "code": "mark",
+      "data": {
+        "format": "supersearch-builder-v1",
+        "title": "Mark's Super Search",
+        "description": "The classic Super Search setup: academic search, news via Google site-search, media, social, magazines, reference, images and more. UEL library and institutional links omitted.",
+        "filename": "supersearch-mark.html",
+        "columns": 5,
+        "colours": "primary",
+        "showTitle": true,
+        "openMode": "links",
+        "sections": [
+          {
+            "name": "ACADEMIC",
+            "colour": "green",
+            "engines": [
+              {
+                "label": "Google Scholar",
+                "template": "https://scholar.google.co.uk/scholar?hl=en&q=%s",
+                "resourceId": "mark-1-1"
+              },
+              {
+                "label": "Google Books",
+                "template": "https://www.google.com/search?tbm=bks&q=%s",
+                "resourceId": "mark-1-2"
+              },
+              {
+                "label": "UK Academic search",
+                "template": "https://www.google.co.uk/search?q=site:ac.uk+%s",
+                "resourceId": "mark-1-3"
+              },
+              {
+                "label": "UK Academic PDF",
+                "template": "https://www.google.co.uk/search?q=site:ac.uk+pdf+%s",
+                "resourceId": "mark-1-4"
+              },
+              {
+                "label": "British Library Thesis",
+                "template": "https://www.google.co.uk/search?q=site:bl.uk+ethos+%s",
+                "colour": "orange",
+                "resourceId": "mark-1-5"
+              }
+            ],
+            "column": 1
+          },
+          {
+            "name": "NEWS",
+            "colour": "red",
+            "engines": [
+              {
+                "label": "BBC",
+                "template": "https://www.google.co.uk/search?q=site:bbc.co.uk+%s",
+                "resourceId": "mark-2-1"
+              },
+              {
+                "label": "Guardian",
+                "template": "https://www.google.co.uk/search?q=site:theguardian.com+%s",
+                "resourceId": "mark-2-2"
+              },
+              {
+                "label": "Economist",
+                "template": "https://www.google.co.uk/search?q=site:economist.com+%s",
+                "resourceId": "mark-2-3"
+              },
+              {
+                "label": "Independent",
+                "template": "https://www.google.co.uk/search?q=site:independent.co.uk+%s",
+                "resourceId": "mark-2-4"
+              },
+              {
+                "label": "Mail",
+                "template": "https://www.google.co.uk/search?q=site:dailymail.co.uk+%s",
+                "resourceId": "mark-2-5"
+              },
+              {
+                "label": "Mirror",
+                "template": "https://www.google.co.uk/search?q=site:mirror.co.uk+%s",
+                "resourceId": "mark-2-6"
+              },
+              {
+                "label": "New York Times",
+                "template": "https://www.google.co.uk/search?q=site:nytimes.com+%s",
+                "resourceId": "mark-2-7"
+              },
+              {
+                "label": "Telegraph",
+                "template": "https://www.google.co.uk/search?q=site:telegraph.co.uk+%s",
+                "resourceId": "mark-2-8"
+              },
+              {
+                "label": "Sun",
+                "template": "https://www.google.co.uk/search?q=site:thesun.co.uk+%s",
+                "resourceId": "mark-2-9"
+              },
+              {
+                "label": "NewsNow",
+                "template": "https://www.newsnow.co.uk/h/?lang=en&search=%s",
+                "resourceId": "mark-2-10"
+              },
+              {
+                "label": "Google News",
+                "template": "https://news.google.com/search?q=%s",
+                "resourceId": "mark-2-11"
+              }
+            ],
+            "column": 2
+          },
+          {
+            "name": "MEDIA",
+            "colour": "purple",
+            "engines": [
+              {
+                "label": "YouTube",
+                "template": "https://www.youtube.com/results?search_query=%s",
+                "resourceId": "mark-3-1"
+              },
+              {
+                "label": "Bing videos",
+                "template": "https://www.bing.com/videos/search?q=%s",
+                "resourceId": "mark-3-2"
+              }
+            ],
+            "column": 3
+          },
+          {
+            "name": "SOCIAL MEDIA",
+            "colour": "blue",
+            "engines": [
+              {
+                "label": "Reddit",
+                "template": "https://www.reddit.com/search/?q=%s",
+                "resourceId": "mark-4-1"
+              },
+              {
+                "label": "Substack",
+                "template": "https://substack.com/search/%s?searching=all_posts&language=en",
+                "resourceId": "mark-4-2"
+              },
+              {
+                "label": "X / Twitter",
+                "template": "https://twitter.com/search?q=%s",
+                "resourceId": "mark-4-3"
+              }
+            ],
+            "column": 4
+          },
+          {
+            "name": "MAGS",
+            "colour": "orange",
+            "engines": [
+              {
+                "label": "New Statesman",
+                "template": "https://www.google.co.uk/search?q=site:newstatesman.com+%s",
+                "resourceId": "mark-5-1"
+              },
+              {
+                "label": "Order Order",
+                "template": "https://www.google.co.uk/search?q=site:order-order.com+%s",
+                "resourceId": "mark-5-2"
+              },
+              {
+                "label": "Spectator",
+                "template": "https://www.google.co.uk/search?q=site:spectator.co.uk+%s",
+                "resourceId": "mark-5-3"
+              },
+              {
+                "label": "Spiked",
+                "template": "https://www.google.co.uk/search?q=site:spiked-online.com+%s",
+                "resourceId": "mark-5-4"
+              }
+            ],
+            "column": 5
+          },
+          {
+            "name": "SITES",
+            "colour": "orange",
+            "engines": [
+              {
+                "label": "Google",
+                "template": "https://www.google.co.uk/search?q=%s",
+                "colour": "red",
+                "resourceId": "mark-6-1"
+              },
+              {
+                "label": "Wikipedia",
+                "template": "https://en.wikipedia.org/wiki/Special:Search?search=%s",
+                "colour": "green",
+                "resourceId": "mark-6-2"
+              }
+            ],
+            "column": 3
+          },
+          {
+            "name": "IMAGES",
+            "colour": "orange",
+            "engines": [
+              {
+                "label": "Bing Images",
+                "template": "https://www.bing.com/images/search?q=%s",
+                "resourceId": "mark-7-1"
+              },
+              {
+                "label": "Bing Img (free)",
+                "template": "https://www.bing.com/images/search?qft=+filterui:license-L1&form=IRFLTR&q=%s",
+                "resourceId": "mark-7-2"
+              },
+              {
+                "label": "Pixabay",
+                "template": "https://pixabay.com/images/search/%s",
+                "resourceId": "mark-7-3"
+              },
+              {
+                "label": "Wikimedia Commons",
+                "template": "https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&go=Go&type=image&search=%s",
+                "resourceId": "mark-7-4"
+              }
+            ],
+            "column": 4
+          },
+          {
+            "name": "OTHER",
+            "colour": "red",
+            "engines": [
+              {
+                "label": "Project Gutenberg",
+                "template": "https://www.gutenberg.org/ebooks/search/?query=%s",
+                "colour": "green",
+                "resourceId": "mark-8-1"
+              },
+              {
+                "label": "DuckDuckGo",
+                "template": "https://duckduckgo.com/?q=%s",
+                "colour": "green",
+                "resourceId": "mark-8-2"
+              }
+            ],
+            "column": 5
+          }
+        ]
+      }
+    },
+    {
+      "code": "blank",
+      "data": {
+        "format": "supersearch-builder-v1",
+        "title": "My Super Search",
+        "description": "A blank Super Search template.",
+        "filename": "supersearch.html",
+        "columns": 3,
+        "colours": "primary",
+        "showTitle": true,
+        "openMode": "links",
+        "sections": [
+          {
+            "name": "My Engines",
+            "colour": "blue",
+            "engines": [
+              {
+                "label": "Google",
+                "template": "https://www.google.com/search?q=%s",
+                "resourceId": "blank-1-1"
+              }
+            ],
+            "column": 1
+          }
+        ]
+      }
+    },
+    {
+      "code": "discovery",
+      "data": {
+        "format": "supersearch-builder-v1",
+        "title": "Research and reference",
+        "filename": "discovery.html",
+        "columns": 3,
+        "sections": [
+          {
+            "name": "General search",
+            "colour": "blue",
+            "engines": [
+              {
+                "label": "Google",
+                "template": "https://www.google.co.uk/search?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-1"
+              },
+              {
+                "label": "Bing",
+                "template": "https://www.bing.com/search?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-2"
+              },
+              {
+                "label": "DuckDuckGo",
+                "template": "https://duckduckgo.com/?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-3"
+              },
+              {
+                "label": "Brave",
+                "template": "https://search.brave.com/search?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-4"
+              },
+              {
+                "label": "Ecosia",
+                "template": "https://www.ecosia.org/search?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-5"
+              },
+              {
+                "label": "Startpage",
+                "template": "https://www.startpage.com/sp/search?query=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-6"
+              }
+            ]
+          },
+          {
+            "name": "Academic research",
+            "colour": "green",
+            "engines": [
+              {
+                "label": "OpenAlex",
+                "template": "https://openalex.org/works?search=%s",
+                "colour": "green",
+                "resourceId": "discovery-2-1"
+              },
+              {
+                "label": "Crossref",
+                "template": "https://search.crossref.org/?q=%s",
+                "colour": "green",
+                "resourceId": "discovery-2-2"
+              },
+              {
+                "label": "Google Scholar",
+                "template": "https://scholar.google.com/scholar?q=%s",
+                "colour": "green",
+                "resourceId": "discovery-2-3"
+              },
+              {
+                "label": "Semantic Scholar",
+                "template": "https://www.semanticscholar.org/search?q=%s",
+                "colour": "green",
+                "resourceId": "discovery-2-4"
+              },
+              {
+                "label": "CORE",
+                "template": "https://core.ac.uk/search?q=%s",
+                "colour": "green",
+                "resourceId": "discovery-2-5"
+              },
+              {
+                "label": "arXiv",
+                "template": "https://arxiv.org/search/?query=%s&searchtype=all",
+                "colour": "green",
+                "resourceId": "discovery-2-6"
+              },
+              {
+                "label": "DOAJ",
+                "template": "https://doaj.org/search/articles/%s",
+                "colour": "green",
+                "resourceId": "discovery-2-7"
+              },
+              {
+                "label": "ERIC",
+                "template": "https://eric.ed.gov/?q=%s",
+                "colour": "green",
+                "resourceId": "discovery-2-8"
+              }
+            ]
+          },
+          {
+            "name": "Books and archives",
+            "colour": "purple",
+            "engines": [
+              {
+                "label": "Open Library",
+                "template": "https://openlibrary.org/search?q=%s",
+                "colour": "purple",
+                "resourceId": "discovery-3-1"
+              },
+              {
+                "label": "WorldCat",
+                "template": "https://search.worldcat.org/search?q=%s",
+                "colour": "purple",
+                "resourceId": "discovery-3-2"
+              },
+              {
+                "label": "Google Books",
+                "template": "https://books.google.com/books?q=%s",
+                "colour": "purple",
+                "resourceId": "discovery-3-3"
+              },
+              {
+                "label": "Internet Archive",
+                "template": "https://archive.org/search?query=%s",
+                "colour": "purple",
+                "resourceId": "discovery-3-4"
+              },
+              {
+                "label": "Project Gutenberg",
+                "template": "https://www.gutenberg.org/ebooks/search/?query=%s",
+                "colour": "purple",
+                "resourceId": "discovery-3-5"
+              },
+              {
+                "label": "HathiTrust",
+                "template": "https://www.google.co.uk/search?q=site:hathitrust.org+%s",
+                "colour": "purple",
+                "resourceId": "discovery-3-6"
+              },
+              {
+                "label": "National Archives",
+                "template": "https://www.google.co.uk/search?q=site:nationalarchives.gov.uk+%s",
+                "colour": "purple",
+                "resourceId": "discovery-3-7"
+              }
+            ]
+          },
+          {
+            "name": "Health and science",
+            "colour": "orange",
+            "engines": [
+              {
+                "label": "PubMed",
+                "template": "https://pubmed.ncbi.nlm.nih.gov/?term=%s",
+                "colour": "orange",
+                "resourceId": "discovery-4-1"
+              },
+              {
+                "label": "Europe PMC",
+                "template": "https://europepmc.org/search?query=%s",
+                "colour": "orange",
+                "resourceId": "discovery-4-2"
+              },
+              {
+                "label": "WHO",
+                "template": "https://www.google.co.uk/search?q=site:who.int+%s",
+                "colour": "orange",
+                "resourceId": "discovery-4-3"
+              },
+              {
+                "label": "NHS",
+                "template": "https://www.google.co.uk/search?q=site:nhs.uk+%s",
+                "colour": "orange",
+                "resourceId": "discovery-4-4"
+              },
+              {
+                "label": "Cochrane",
+                "template": "https://www.google.co.uk/search?q=site:cochranelibrary.com+%s",
+                "colour": "orange",
+                "resourceId": "discovery-4-5"
+              },
+              {
+                "label": "Nature",
+                "template": "https://www.google.co.uk/search?q=site:nature.com+%s",
+                "colour": "orange",
+                "resourceId": "discovery-4-6"
+              },
+              {
+                "label": "Science",
+                "template": "https://www.google.co.uk/search?q=site:science.org+%s",
+                "colour": "orange",
+                "resourceId": "discovery-4-7"
+              },
+              {
+                "label": "Clinical trials",
+                "template": "https://clinicaltrials.gov/search?term=%s",
+                "colour": "orange",
+                "resourceId": "discovery-4-8"
+              }
+            ]
+          },
+          {
+            "name": "Education and history",
+            "colour": "red",
+            "engines": [
+              {
+                "label": "British Museum",
+                "template": "https://www.google.co.uk/search?q=site:britishmuseum.org+%s",
+                "colour": "red",
+                "resourceId": "discovery-5-1"
+              },
+              {
+                "label": "British Library",
+                "template": "https://www.google.co.uk/search?q=site:bl.uk+%s",
+                "colour": "red",
+                "resourceId": "discovery-5-2"
+              },
+              {
+                "label": "JSTOR",
+                "template": "https://www.jstor.org/action/doBasicSearch?Query=%s",
+                "colour": "red",
+                "resourceId": "discovery-5-3"
+              },
+              {
+                "label": "OpenLearn",
+                "template": "https://www.google.co.uk/search?q=site:open.edu+%s",
+                "colour": "red",
+                "resourceId": "discovery-5-4"
+              },
+              {
+                "label": "UK Parliament education",
+                "template": "https://www.google.co.uk/search?q=site:learning.parliament.uk+%s",
+                "colour": "red",
+                "resourceId": "discovery-5-5"
+              },
+              {
+                "label": "Historical research",
+                "template": "https://www.google.co.uk/search?q=site:history.ac.uk+%s",
+                "colour": "red",
+                "resourceId": "discovery-5-6"
+              },
+              {
+                "label": "Oxford research",
+                "template": "https://www.google.co.uk/search?q=site:ora.ox.ac.uk+%s",
+                "colour": "red",
+                "resourceId": "discovery-5-7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "code": "public",
+      "data": {
+        "format": "supersearch-builder-v1",
+        "title": "Public affairs and news",
+        "filename": "public.html",
+        "columns": 3,
+        "sections": [
+          {
+            "name": "UK government and law",
+            "colour": "red",
+            "engines": [
+              {
+                "label": "GOV.UK",
+                "template": "https://www.gov.uk/search/all?keywords=%s",
+                "colour": "red",
+                "resourceId": "public-1-1"
+              },
+              {
+                "label": "Parliament",
+                "template": "https://www.google.co.uk/search?q=site:parliament.uk+%s",
+                "colour": "red",
+                "resourceId": "public-1-2"
+              },
+              {
+                "label": "ONS",
+                "template": "https://www.google.co.uk/search?q=site:ons.gov.uk+%s",
+                "colour": "red",
+                "resourceId": "public-1-3"
+              },
+              {
+                "label": "Legislation",
+                "template": "https://www.google.co.uk/search?q=site:legislation.gov.uk+%s",
+                "colour": "red",
+                "resourceId": "public-1-4"
+              },
+              {
+                "label": "BAILII",
+                "template": "https://www.google.co.uk/search?q=site:bailii.org+%s",
+                "colour": "red",
+                "resourceId": "public-1-5"
+              },
+              {
+                "label": "UK Supreme Court",
+                "template": "https://www.google.co.uk/search?q=site:supremecourt.uk+%s",
+                "colour": "red",
+                "resourceId": "public-1-6"
+              },
+              {
+                "label": "Data.gov.uk",
+                "template": "https://www.google.co.uk/search?q=site:data.gov.uk+%s",
+                "colour": "red",
+                "resourceId": "public-1-7"
+              }
+            ]
+          },
+          {
+            "name": "International organisations",
+            "colour": "blue",
+            "engines": [
+              {
+                "label": "UN",
+                "template": "https://www.google.co.uk/search?q=site:un.org+%s",
+                "colour": "blue",
+                "resourceId": "public-2-1"
+              },
+              {
+                "label": "World Bank",
+                "template": "https://www.google.co.uk/search?q=site:worldbank.org+%s",
+                "colour": "blue",
+                "resourceId": "public-2-2"
+              },
+              {
+                "label": "OECD",
+                "template": "https://www.google.co.uk/search?q=site:oecd.org+%s",
+                "colour": "blue",
+                "resourceId": "public-2-3"
+              },
+              {
+                "label": "EU",
+                "template": "https://www.google.co.uk/search?q=site:europa.eu+%s",
+                "colour": "blue",
+                "resourceId": "public-2-4"
+              },
+              {
+                "label": "IMF",
+                "template": "https://www.google.co.uk/search?q=site:imf.org+%s",
+                "colour": "blue",
+                "resourceId": "public-2-5"
+              },
+              {
+                "label": "UNESCO",
+                "template": "https://www.google.co.uk/search?q=site:unesco.org+%s",
+                "colour": "blue",
+                "resourceId": "public-2-6"
+              },
+              {
+                "label": "ILO",
+                "template": "https://www.google.co.uk/search?q=site:ilo.org+%s",
+                "colour": "blue",
+                "resourceId": "public-2-7"
+              }
+            ]
+          },
+          {
+            "name": "News and magazines",
+            "colour": "green",
+            "engines": [
+              {
+                "label": "BBC",
+                "template": "https://www.google.co.uk/search?q=site:bbc.co.uk+%s",
+                "colour": "green",
+                "resourceId": "public-3-1"
+              },
+              {
+                "label": "Reuters",
+                "template": "https://www.google.co.uk/search?q=site:reuters.com+%s",
+                "colour": "green",
+                "resourceId": "public-3-2"
+              },
+              {
+                "label": "The Guardian",
+                "template": "https://www.google.co.uk/search?q=site:theguardian.com+%s",
+                "colour": "green",
+                "resourceId": "public-3-3"
+              },
+              {
+                "label": "Financial Times",
+                "template": "https://www.google.co.uk/search?q=site:ft.com+%s",
+                "colour": "green",
+                "resourceId": "public-3-4"
+              },
+              {
+                "label": "The Economist",
+                "template": "https://www.google.co.uk/search?q=site:economist.com+%s",
+                "colour": "green",
+                "resourceId": "public-3-5"
+              },
+              {
+                "label": "AP News",
+                "template": "https://www.google.co.uk/search?q=site:apnews.com+%s",
+                "colour": "green",
+                "resourceId": "public-3-6"
+              },
+              {
+                "label": "Al Jazeera",
+                "template": "https://www.google.co.uk/search?q=site:aljazeera.com+%s",
+                "colour": "green",
+                "resourceId": "public-3-7"
+              },
+              {
+                "label": "The Conversation",
+                "template": "https://www.google.co.uk/search?q=site:theconversation.com+%s",
+                "colour": "green",
+                "resourceId": "public-3-8"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "code": "digital",
+      "data": {
+        "format": "supersearch-builder-v1",
+        "title": "Digital research",
+        "filename": "digital.html",
+        "columns": 3,
+        "sections": [
+          {
+            "name": "General search",
+            "colour": "blue",
+            "engines": [
+              {
+                "label": "Google",
+                "template": "https://www.google.co.uk/search?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-1"
+              },
+              {
+                "label": "Bing",
+                "template": "https://www.bing.com/search?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-2"
+              },
+              {
+                "label": "DuckDuckGo",
+                "template": "https://duckduckgo.com/?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-3"
+              },
+              {
+                "label": "Brave",
+                "template": "https://search.brave.com/search?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-4"
+              },
+              {
+                "label": "Ecosia",
+                "template": "https://www.ecosia.org/search?q=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-5"
+              },
+              {
+                "label": "Startpage",
+                "template": "https://www.startpage.com/sp/search?query=%s",
+                "colour": "blue",
+                "resourceId": "digital-1-6"
+              }
+            ]
+          },
+          {
+            "name": "Images and media",
+            "colour": "purple",
+            "engines": [
+              {
+                "label": "Wikimedia Commons",
+                "template": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=%s",
+                "colour": "purple",
+                "resourceId": "digital-2-1"
+              },
+              {
+                "label": "Unsplash",
+                "template": "https://unsplash.com/s/photos/%s",
+                "colour": "purple",
+                "resourceId": "digital-2-2"
+              },
+              {
+                "label": "YouTube",
+                "template": "https://www.youtube.com/results?search_query=%s",
+                "colour": "purple",
+                "resourceId": "digital-2-3"
+              },
+              {
+                "label": "Flickr",
+                "template": "https://www.flickr.com/search/?text=%s",
+                "colour": "purple",
+                "resourceId": "digital-2-4"
+              },
+              {
+                "label": "Europeana",
+                "template": "https://www.europeana.eu/en/search?query=%s",
+                "colour": "purple",
+                "resourceId": "digital-2-5"
+              },
+              {
+                "label": "BBC Sounds",
+                "template": "https://www.bbc.co.uk/sounds/search?q=%s",
+                "colour": "purple",
+                "resourceId": "digital-2-6"
+              }
+            ]
+          },
+          {
+            "name": "Software and AI",
+            "colour": "orange",
+            "engines": [
+              {
+                "label": "GitHub",
+                "template": "https://github.com/search?q=%s",
+                "colour": "orange",
+                "resourceId": "digital-3-1"
+              },
+              {
+                "label": "Stack Overflow",
+                "template": "https://stackoverflow.com/search?q=%s",
+                "colour": "orange",
+                "resourceId": "digital-3-2"
+              },
+              {
+                "label": "MDN",
+                "template": "https://developer.mozilla.org/en-US/search?q=%s",
+                "colour": "orange",
+                "resourceId": "digital-3-3"
+              },
+              {
+                "label": "Hugging Face",
+                "template": "https://huggingface.co/models?search=%s",
+                "colour": "orange",
+                "resourceId": "digital-3-4"
+              },
+              {
+                "label": "Papers on AI",
+                "template": "https://arxiv.org/search/?query=artificial+intelligence+%s&searchtype=all",
+                "colour": "orange",
+                "resourceId": "digital-3-5"
+              },
+              {
+                "label": "OpenAI research",
+                "template": "https://www.google.co.uk/search?q=site:openai.com+%s",
+                "colour": "orange",
+                "resourceId": "digital-3-6"
+              },
+              {
+                "label": "Anthropic research",
+                "template": "https://www.google.co.uk/search?q=site:anthropic.com+%s",
+                "colour": "orange",
+                "resourceId": "digital-3-7"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
