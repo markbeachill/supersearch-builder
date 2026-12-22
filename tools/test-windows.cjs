@@ -12,6 +12,11 @@
   function fill(selector,value){
     const input=get(selector);input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));
   }
+  const testMark={url:"https://www.nhs.uk/health",label:"Health"};
+  const sample={format:"supersearch-builder-v1",sections:[]};
+  Bookmarks.addToProject(sample,[{name:"Test",links:[Workspace.convert(testMark,"site"),Workspace.convert(testMark,"link")]}]);
+  if(!sample.sections[0].engines[0].template.includes("site:nhs.uk+%s")||sample.sections[0].engines[1].template!==testMark.url)throw Error("Bookmark conversion failed");
+  if(!Workspace.convert({url:"https://scholar.google.com/"},"match").url.includes("/scholar?q=%s"))throw Error("Bookmark catalogue matching failed");
   await click("+ New page");await click("Preview");await click("Use this template");
   fill("#titleInput","First save");
   await click("Preview in browser");await click("Save");
@@ -38,7 +43,7 @@
   if(!get("dialog.lm").textContent.includes("Non-public"))throw Error("Blocked address was not classified: "+get("dialog.lm").textContent.slice(0,300));
   await click("← Results");
   const original=get(".lm .lm-url").textContent;
-  await click("Replace");fill("#lm-new","https://deepcheck.example.org/");
+  await click("Replace");fill("#lm-new","https://deepcheck.example.org/?q=%s");
   get("dialog[open] .lm-panel input[type=checkbox]").click();
   await click("Apply selected");
   for(let i=0;i<150&&!get("#lm-results");i++)await pause();

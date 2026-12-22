@@ -1,4 +1,12 @@
-# Super Search Builder — Stage 1.1
+# Super Search Builder 2.0
+
+[Windows guide](docs/windows.html) · [Windows build](windows/README.md)
+
+The web and Windows editors share docs/assets/builder.js and docs/library.json. The catalogue uses stable resourceId values. Keep these IDs on corrections, assign a new unique ID for each new record and increase revision for catalogue releases. Existing template files remain available to legacy URLs. The standalone export accepts ?q= and supports opening selected searches.
+
+Run node tools/test-supersearch.cjs and node tools/test-bookmarks.cjs. On Windows run windows/package.ps1 with NuGet CLI and Inno Setup 6 installed. GitHub Actions runs the WebView2 lifecycle tests on Windows. Branch builds produce test artifacts. Manual dispatch on main publishes the installer and portable package.
+
+## Original browser builder
 
 **Live website:** https://markbeachill.github.io/supersearch-builder
 **GitHub repository:** https://github.com/markbeachill/supersearch-builder

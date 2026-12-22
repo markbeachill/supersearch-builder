@@ -130,6 +130,16 @@ body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;background:#fff;c
 .ss-searchbar-form input[type="text"]{flex:1 1 360px;padding:9px 11px;border:1px solid #c4c4c4;border-radius:3px;font-size:15px;min-width:0;color:${textColor};}
 .ss-searchbar-form input[type="text"]:focus{outline:2px solid var(--ss-c-blue);outline-offset:0;border-color:var(--ss-c-blue);}
 .ss-searchbar-form button{padding:9px 18px;border-radius:3px;border:1px solid var(--ss-c-blue);background:var(--ss-c-blue);color:${isPastel?"#1a1a1a":"#fff"};cursor:pointer;font-size:14px;font-weight:700;}
+.ss-root [hidden]{display:none!important}
+.ss-root .ss-btn:focus-visible{outline:2px solid #1879a6}
+.ss-tools{width:100%;font:14px/1.6 system-ui}
+.ss-tools summary{cursor:pointer;font-weight:600}
+.ss-tools>div{display:flex;gap:10px;flex-wrap:wrap;padding:10px 0;align-items:center}
+.ss-tools select{max-width:100%;padding:6px}
+.ss-root.ss-large .ss-btn,.ss-root.ss-large .ss-hdr{font-size:20px;line-height:1.4}
+.ss-root.ss-dark,.ss-dark .ss-searchbar-wrapper,.ss-dark .ss-maincontent{background:#162431;color:#eef5fc}
+.ss-root.ss-dark{min-height:100vh}
+.ss-dark .ss-btn,.ss-dark .ss-btn.ss-ready,.ss-dark .ss-searchbar-hint,.ss-dark .ss-hdr{color:#e6f6ff;background-color:#253847}
 .ss-btn.ss-picking:before{content:"□  ";font-weight:bold}
 .ss-btn.ss-picked:before{content:"✓  ";color:#006858}
 .ss-btn.ss-picked{outline:2px solid #006858;outline-offset:-2px}
@@ -174,6 +184,19 @@ function renderClassicMenuBody(menu,settings,options={}){
       <button type="button" id="ss-run" hidden>Open selected</button>
       ${openMode==="openAll"?`<button type="button" id="ss-openall">Open all</button>`:""}
       <span class="ss-searchbar-hint">Type a query and press Search. Each link below opens that search on its own site.</span>
+      <details class="ss-tools"><summary>Search tools and appearance</summary>
+        <div>
+          <select id="ss-target" aria-label="Search engine"></select>
+          <button type="button" id="ss-star">Favourite</button>
+          <button type="button" id="ss-copy">Copy link</button>
+          <select id="ss-filter" aria-label="Show searches"><option>All searches</option><option>Favourites</option><option>Recently used</option></select>
+          <label><input type="checkbox" id="ss-dark"> Dark</label>
+          <label><input type="checkbox" id="ss-large"> Larger text</label>
+          <label><input type="checkbox" id="ss-memory"> Remember searches locally</label>
+          <button type="button" id="ss-forget">Clear history</button>
+          <datalist id="ss-history"></datalist><span role="status" id="ss-note"></span>
+        </div>
+      </details>
     </form>
   </div>
 </div>
@@ -264,8 +287,67 @@ function attachSuperSearchBehaviour(root,options){
     },true)});
     run.onclick=function(){openMany(Array.from(picked))};
   }
+  const get=id=>root.querySelector("#ss-"+id),panel=root.querySelector(".ss-root");
+  const target=get("target"),filter=get("filter"),note=get("note");
+  const storageKey="supersearch-options:"+location.pathname;
+  let prefs={};
+  if(root===document)try{prefs=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
+  function savePrefs(){if(root===document)try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{note.textContent="Settings are temporary in this browser."}}
+  const key=b=>b.dataset.ssTemplate;
+  const stars=new Set(Array.isArray(prefs.stars)?prefs.stars:[]);
+  buttons.forEach((b,i)=>target.add(new Option(b.textContent.trim(),i)));
+  const selected=()=>buttons[Number(target.value)];
+  function renderOptions(){
+    get("star").textContent=selected()&&stars.has(key(selected()))?"Unfavourite":"Favourite";
+    const collapsed=new Set();
+    root.querySelectorAll("[data-ss-section-header]").forEach(h=>{
+      if(h.getAttribute("aria-expanded")==="false")sectionButtonsFromHeader(h).forEach(b=>collapsed.add(b));
+    });
+    let visible=0;
+    buttons.forEach(b=>{
+      b.hidden=collapsed.has(b)||(filter.selectedIndex===1&&!stars.has(key(b)))||(filter.selectedIndex===2&&!(prefs.recent||[]).includes(key(b)));
+      if(!b.hidden)visible++;
+    });
+    note.textContent=visible?"":"No matches. Check the filter and collapsed sections.";
+  }
+  target.onchange=filter.onchange=renderOptions;
+  get("star").onclick=()=>{
+    if(!selected())return;
+    const k=key(selected());if(stars.has(k))stars.delete(k);else stars.add(k);
+    prefs.stars=Array.from(stars);savePrefs();renderOptions();
+  };
+  get("copy").onclick=async()=>{
+    const b=selected();
+    if(!b||b.getAttribute("href")==="#"){note.textContent="Enter a query first.";return}
+    try{await navigator.clipboard.writeText(b.href);note.textContent="Copied."}catch{prompt("Copy this address",b.href)}
+  };
+  for(const name of ["dark","large","memory"]){
+    const control=get(name);control.checked=!!prefs[name];
+    panel.classList.toggle("ss-"+name,control.checked);
+    control.onchange=()=>{
+      prefs[name]=control.checked;panel.classList.toggle("ss-"+name,control.checked);
+      if(name==="memory"&&!control.checked)forget();savePrefs();
+    };
+  }
+  input.setAttribute("list","ss-history");input.autocomplete="off";
+  function suggestions(){get("history").replaceChildren(...(prefs.history||[]).map(q=>new Option(q,q)))}
+  function forget(){prefs.history=[];prefs.recent=[];suggestions();savePrefs();renderOptions()}
+  get("forget").onclick=forget;
+  function remember(b){
+    if(!prefs.memory)return;
+    const q=input.value.trim();
+    if(b)prefs.recent=Array.from(new Set([key(b),...(prefs.recent||[])])).slice(0,12);
+    if(q)prefs.history=Array.from(new Set([q,...(prefs.history||[])])).slice(0,12);
+    savePrefs();suggestions();
+  }
+  suggestions();
+  buttons.forEach(b=>b.addEventListener("click",()=>{if(b.getAttribute("href")!=="#")remember(b)}));
+  if(root===document)document.addEventListener("keydown",e=>{
+    if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();input.focus();input.select()}
+    if(e.key==="Escape"&&e.target===input)get("clear").click();
+  });
   var applyBtn=root.querySelector("#ss-apply");
-  if(applyBtn){ applyBtn.addEventListener("click",refresh); }
+  if(applyBtn){ applyBtn.addEventListener("click",()=>{refresh();remember()}); }
   // A search link with no query yet should focus the box rather than navigate; static
   // links (no %s) always navigate normally.
   buttons.forEach(function(b){
@@ -290,7 +372,7 @@ function attachSuperSearchBehaviour(root,options){
   function openMany(btns){
     if(!input||!input.value.trim()){ if(input)input.focus(); return; }
     refresh();
-    btns.forEach(function(b){ var href=b.getAttribute("href"); if(href&&href!=="#"){ window.open(href,"_blank","noopener"); } });
+    btns.forEach(function(b){ var href=b.getAttribute("href"); if(href&&href!=="#"){ remember(b);window.open(href,"_blank","noopener,noreferrer"); } });
   }
   var openAllBtn=root.querySelector("#ss-openall");
   if(openAllBtn){
@@ -308,11 +390,13 @@ function attachSuperSearchBehaviour(root,options){
   root.querySelectorAll('[data-ss-section-header="true"]').forEach(function(h){
     h.addEventListener("click",function(){
       var links=sectionButtonsFromHeader(h);
-      var collapsing=links.length?!links[0].hasAttribute("hidden"):true;
+      var collapsing=h.getAttribute("aria-expanded")==="true";
       links.forEach(function(b){ if(collapsing){ b.setAttribute("hidden",""); } else { b.removeAttribute("hidden"); } });
       h.setAttribute("aria-expanded", collapsing?"false":"true");
+      renderOptions();
     });
   });
+  renderOptions();
   if(options.focusSearch!==false&&input&&input.hasAttribute("autofocus")){ try{input.focus();}catch(e){} }
   refresh();
 }

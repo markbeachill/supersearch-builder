@@ -211,7 +211,7 @@ const BookmarkWizard=(()=>{
     }
     const current=ctx.current();
     if(current)option("current","Add to "+(current.title||"this page"),"The page open in the editor. Review the new sections, then save.");
-    const fresh=option("new","Create a new page","Starts from a blank page with your usual search engines.");
+    const fresh=option("new","Create a new page","Each selected folder becomes a section.");
     const title=make("input",fresh,"bm-title");title.value="My bookmarks";title.setAttribute("aria-label","New page name");
     const pages=ctx.pages();
     let select=null;

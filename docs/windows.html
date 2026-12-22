@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Search Builder for Windows</title><link rel="stylesheet" href="assets/site.css">
+<style>.guide{max-width:830px;margin:32px auto;padding:0 16px;line-height:1.65}.guide h2{margin-top:1.8em}.guide code{overflow-wrap:anywhere;color:#124e68}</style>
+</head><body>
+<nav class="site-nav"><div class="site-nav-inner">
+<a class="brand" href="index.html">Super Search Builder</a>
+<a class="nav-link" href="builder.html">Web builder</a>
+<a class="nav-link" href="converter.html">Link converter</a>
+<a class="nav-link" href="help.html">Help</a>
+</div></nav>
+<main class="page">
+<section class="hero" id="download">
+<span class="badge">Windows 10 and 11 · x64</span>
+<h1>Keep your research pages together.</h1>
+<p>Organise searches, turn bookmarks into research tools and publish your own HTML pages. Each saved page works in a browser without the builder.</p>
+<div class="actions">
+<a class="button" href="https://github.com/markbeachill/supersearch-builder/releases">Windows downloads on GitHub</a>
+<a class="button secondary" href="builder.html">Use the web builder</a>
+</div></section>
+<article class="guide">
+<h2>Install or run from a folder</h2>
+<p>Open the latest Windows release. Choose the Setup executable to install for your Windows account, or extract the win-x64 ZIP into a new folder and open SuperSearchBuilder.exe. Keep the DLLs alongside it. If no Windows assets appear, the first release is pending.</p>
+<p>The app requires .NET Framework 4.8 and Microsoft Edge WebView2 Runtime. The builds are unsigned and Windows may display a warning. Check the source and the SHA256SUMS.txt file before running.</p>
+<h2>Start with My Super Searches</h2>
+<p>Your library is a folder of saved pages. It starts in <strong>Documents / Super Search Builder</strong>. Choose New page, import existing Super Search HTML or JSON, or start from a browser bookmark folder. Imported Start Page Builder pages with embedded settings bring in their links as fixed destinations.</p>
+<p>Click a title to open a saved page. Choose Edit to change it. Use Preview in browser to try your edits before saving. More includes settings, export and earlier versions. Back up the entire library, including the hidden .supersearch folder.</p>
+<h2>Build a search collection</h2>
+<p>Resources lets you add individual searches, whole sections or all the sections of a starter page. Test a search with your own phrase before adding it. Use Check for updates to get catalogue changes independently of the app. Your saved pages change only when you edit them.</p>
+<p>Paste a search address with one <code>%s</code> where the query goes. A normal URL stays fixed. The <a href="converter.html">converter</a> can extract a template from a results URL. Bookmark import can keep fixed links, turn domains into Google site searches, or try catalogue matches first. Review the result before saving.</p>
+<h2>Use the finished page</h2>
+<p>Press / to focus the search box and Escape to clear it. Open Search tools and appearance to mark favourites, copy a generated address or change the text size and theme. Remember searches locally is off by default. It enables recent destinations and suggestions from up to 12 previous queries. Use Clear history to forget them.</p>
+<h2>Check searches</h2>
+<p>Search Manager tests public addresses with the sample phrase <em>climate change</em>. Test lets you choose your own phrase in the browser. Deep Check uses a separate private browser to inspect headings, titles and redirects. Restricted sites, blocked scripts and login pages may need manual review. A successful response alone cannot confirm search quality.</p>
+<p>Checks contact websites directly. Exclude confidential addresses and action links first. URLs may appear in local process logs, history and reports. Review replacements or removals and choose the copies to change. Publishing is separate.</p>
+<h2>Publish and connect</h2>
+<p>Save writes to your library. Publish updates confirmed filenames in other folders, a local Git checkout or a GitHub repository. Git requires a configured Git for Windows installation. Direct GitHub publishing uses GitHub CLI and <code>gh auth login</code>. Public pages expose their contents.</p>
+<p>For a custom search engine in <a href="https://markbeachill.github.io/start-page-builder/">Start Page Builder</a>, use a published address such as <code>https://example.org/research.html?q=%s</code>. The query fills the search box. Pick one destination, or choose Select searches and open a group together. Your browser may limit pop-ups.</p>
+</article></main></body></html>

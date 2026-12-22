@@ -33,6 +33,23 @@ partial class StartPage {
         if(!File.ReadAllText(path).Contains("Second save")||File.ReadAllText(numbered)!="untouched"||
            Directory.GetFiles(dir).Length!=2||!File.ReadAllText(HtmlPath("Example.html")).Contains("Second save"))
             throw new Exception("Wrong publish destination or missing edit");
+        using(var stop=new System.Threading.CancellationTokenSource(15000)){
+            string script=@"<script>
+              const q=id=>document.getElementById('ss-'+id);
+              const first=document.querySelector('a.ss-btn');
+              if(q('input').value==='coastal change'&&first.href.includes('coastal+change')){
+                q('select').click();first.click();
+                const selected=q('run').textContent.includes('(1)');
+                q('clear').click();
+                if(selected&&!q('input').value&&first.getAttribute('href')==='#')document.title='Search interactions passed';
+              }
+            </script>";
+            var result=await RenderPage(new Uri("https://fixture.invalid/page?q=coastal+change"),
+                new Snapshot(Utf8.GetBytes(File.ReadAllText(path)+script),"text/html"),stop.Token);
+            stop.Cancel();
+            if(!result.Contains("Search interactions passed"))throw new Exception("Export test failed: "+result);
+            Console.WriteLine("Standalone incoming query, selection and clear passed");
+        }
     }
 }
 #endif

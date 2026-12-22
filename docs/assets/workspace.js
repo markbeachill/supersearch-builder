@@ -144,6 +144,6 @@ const Workspace = (()=>{
     library=check(await call("library"));initialiseEvents();
     await Desktop.start({el,act,box,button,page,row,call,browse,uid,resourceStatus,installResources,resources,convert});
   }
-  return {desktop,valid,test,suggested,exportFile:(content,filename)=>call("export",{content,filename}),start};
+  return {desktop,valid,test,convert,suggested,exportFile:(content,filename)=>call("export",{content,filename}),start};
 })();
 Workspace.start().catch(e=>{setStatus(e.message);if(Workspace.desktop)alert(e.message)});
