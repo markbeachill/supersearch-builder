@@ -1,0 +1,64 @@
+// Only embedded in the disposable test host. Native folder selection uses a fixed test folder.
+(async()=>{
+  const pause=()=>new Promise(resolve=>setTimeout(resolve,35));
+  const get=s=>document.querySelector(s);
+  const click=async text=>{
+    const scope=get("dialog[open]")||document;
+    const button=Array.from(scope.querySelectorAll("button")).find(b=>b.textContent===text&&b.getClientRects().length);
+    if(!button||button.disabled)throw Error("Unavailable: "+text);
+    button.click();
+    do{await pause()}while(document.body.getAttribute("aria-busy")==="true");
+  };
+  function fill(selector,value){
+    const input=get(selector);input.value=value;input.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  await click("+ New page");await click("Preview");await click("Use this template");
+  fill("#titleInput","First save");
+  await click("Preview in browser");await click("Save");
+  await click("Resources");await click("Add");await click("Undo");await click("Redo");await click("Save");
+  await click("← My pages");await click("Publish");await click("Add location");
+  await click("Browse…");fill(".location-fields input:not([readonly])","index (1).html");
+  await click("Save location");
+  await click("Edit location");
+  if(!get(".exact-path").textContent.endsWith("index (1).html"))throw Error("Wrong path in edit dialogue");
+  fill(".location-fields input:not([readonly])","index.html");
+  if(!get(".exact-path").textContent.endsWith("index.html"))throw Error("No exact path");
+  await click("Save location");await click("Publish selected");
+  if(!get("#records").textContent.includes("Published"))throw Error(get("#records").textContent);
+  await click("Done");await click("Edit");fill("#titleInput","Second save");
+  await click("Save");await click("← My pages");await click("Publish");await click("Publish selected");
+  if(!get("#records").textContent.includes("Published"))throw Error(get("#records").textContent);
+  await click("Done");await click("More…");await click("Backups");await click("Review in editor");
+  await click("← My pages");await click("Discard");
+  await click("Search Manager");
+  if(!get(".lm[open] #lm-results .lm-row"))throw Error("Inventory missing");
+  await click("Replace");fill("#lm-new","https://127.0.0.1/");
+  await click("Test new address");
+  for(let i=0;i<160&&!get("dialog.lm").textContent.includes("Non-public");i++)await pause();
+  if(!get("dialog.lm").textContent.includes("Non-public"))throw Error("Blocked address was not classified: "+get("dialog.lm").textContent.slice(0,300));
+  await click("← Results");
+  const original=get(".lm .lm-url").textContent;
+  await click("Replace");fill("#lm-new","https://deepcheck.example.org/");
+  get("dialog[open] .lm-panel input[type=checkbox]").click();
+  await click("Apply selected");
+  for(let i=0;i<150&&!get("#lm-results");i++)await pause();
+  if(!get("#lm-results")||!get("#lm-results").textContent.includes("deepcheck.example.org"))throw Error("Correction failed");
+  await click("Details");await click("Deep Check");
+  for(let i=0;i<350&&!get("dialog.lm").textContent.includes("Possible missing page");i++)await pause();
+  if(!get("dialog.lm").textContent.includes("Page not found"))throw Error("Missing deep evidence: "+get("dialog.lm").textContent.slice(0,380));
+  await click("← Results");
+  if(!get("#lm-results").textContent.includes("Possible missing page"))throw Error("Missing deep status");
+  await click("Undo corrections");
+  for(let i=0;i<150&&get(".lm-url")?.textContent!==original;i++)await pause();
+  if(get(".lm-url").textContent!==original)throw Error("Correction undo failed");
+  if(!get(".lm-row a.lm-url[target='_blank']"))throw Error("Missing browser link");
+  const count=get("#lm-results").querySelectorAll(".lm-row").length;
+  await click("Remove");await click("Select all");await click("Remove selected");
+  for(let i=0;i<150&&!get("#lm-results");i++)await pause();
+  if(!get("#lm-results")||get(".lm-url")?.textContent===original)throw Error("Removal failed");
+  await click("Undo corrections");
+  for(let i=0;i<150&&get(".lm-url")?.textContent!==original;i++)await pause();
+  if(get(".lm-url")?.textContent!==original||get("#lm-results").querySelectorAll(".lm-row").length!==count)throw Error("Removal undo failed");
+  await click("Close");
+  window.testResult="pass";
+})().catch(error=>window.testResult=String(error));
